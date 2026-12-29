@@ -1,20 +1,16 @@
 
+// MADCAT NHL relay: route only to the two public NHL API hosts.
 exports.handler = async (event) => {
   const headers = {
     "content-type": "application/json; charset=utf-8",
-    "cache-control": "no-store",
+    "cache-control": "public, max-age=30",
     "access-control-allow-origin": "*"
   };
 
   try {
-    const rawPath =
-      event.queryStringParameters?.path || "/score/now";
+    const rawPath = event.queryStringParameters?.path || "/score/now";
 
-    if (
-      !rawPath.startsWith("/") ||
-      rawPath.startsWith("//") ||
-      rawPath.includes("..")
-    ) {
+    if (!rawPath.startsWith("/") || rawPath.startsWith("//") || rawPath.includes("..")) {
       return {
         statusCode: 400,
         headers,
@@ -22,13 +18,21 @@ exports.handler = async (event) => {
       };
     }
 
-    const url =
-      "https://api-web.nhle.com/v1" + rawPath;
+    const isStats = rawPath.startsWith("/stats/");
+    const base = isStats
+      ? "https://api.nhle.com/stats/rest/en"
+      : "https://api-web.nhle.com/v1";
+
+    const upstreamPath = isStats
+      ? rawPath.slice("/stats".length)
+      : rawPath;
+
+    const url = base + upstreamPath;
 
     const upstream = await fetch(url, {
       headers: {
-        accept: "application/json",
-        "user-agent": "MADCAT-Hockey-Analytics/0.7"
+        "accept": "application/json",
+        "user-agent": "MADCAT-Hockey-Analytics/0.8"
       }
     });
 
