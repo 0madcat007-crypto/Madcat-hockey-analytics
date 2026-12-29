@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MADCAT Hockey Analytics · V0.7</title>
+<style>
+:root{--bg:#080b16;--panel:#101629;--panel2:#141d35;--line:#253153;--text:#edf3ff;--muted:#91a0c1;--cyan:#38d9ff;--blue:#547bff;--violet:#a56bff;--green:#49e2ad;--orange:#ffb45f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -10%,#20265a 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#090e1d;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{font-size:18px;font-weight:900;letter-spacing:1.5px}.brand b{color:var(--cyan)}.subbrand{color:var(--muted);font-size:10px;letter-spacing:2px;margin:4px 0 28px}.navlabel{color:#65749b;font-size:10px;letter-spacing:1.8px;margin:22px 10px 8px}.nav button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;color:#aab7d5;background:transparent;border:1px solid transparent;padding:11px 12px;border-radius:10px;margin:3px 0}.nav button.active,.nav button:hover{color:white;background:linear-gradient(100deg,#1b2b50,#171d3a);border-color:#31466f}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.sidefoot{position:absolute;bottom:20px;color:#637294;font-size:11px}.main{padding:26px 30px;max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}.h1{font-size:26px;font-weight:850;letter-spacing:-.7px;margin:4px 0}.muted{color:var(--muted)}.actions{display:flex;gap:9px;align-items:center}.pill,.select,.search{background:#111a30;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:9px}.pill{font-size:11px;color:var(--green)}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:linear-gradient(145deg,rgba(20,29,53,.96),rgba(13,19,36,.98));border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 12px 35px #0002}.klabel{color:var(--muted);font-size:11px}.kval{font-size:27px;font-weight:850;margin:6px 0 2px;letter-spacing:-.8px}.delta{font-size:11px;color:var(--green)}.layout{grid-template-columns:1.45fr 1fr;margin-bottom:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cardtitle{font-weight:750;font-size:14px}.tag{font-size:10px;border:1px solid #34476f;border-radius:20px;padding:4px 8px;color:#a9bcff}.chart{height:210px;width:100%;display:block}.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{text-align:right;color:#8291b4;font-size:10px;font-weight:700;padding:10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td{text-align:right;padding:12px 10px;border-bottom:1px solid #202b48;font-variant-numeric:tabular-nums}tbody tr:hover{background:#ffffff08}.player{display:flex;align-items:center;gap:10px}.avatar{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#274c8d,#8a4fd0);display:grid;place-items:center;font-weight:800;font-size:10px}.player strong{display:block;font-size:12px}.player small{color:var(--muted);font-size:10px}.positive{color:var(--green)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.tab{background:#10182c;border:1px solid var(--line);color:#9eaccb;border-radius:8px;padding:8px 12px}.tab.active{background:#172b4c;border-color:#3975a5;color:#eafaff}.section{display:none}.section.active{display:block}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input{min-width:180px}.rink{background:linear-gradient(135deg,#101b31,#0b1426);border:1px solid #263b5f;border-radius:12px;padding:12px}.rink svg{width:100%;height:auto}.metricgrid{grid-template-columns:repeat(3,1fr)}.metric{padding:13px;border-radius:10px;background:#0c1427;border:1px solid #202d4b}.metric b{display:block;font-size:18px;margin-top:5px}.note{font-size:11px;color:#8291b4;margin-top:12px;padding:10px 12px;border-left:2px solid var(--violet);background:#a56bff0b}.footer{color:#657392;font-size:10px;text-align:center;margin:20px}.nhl-game{cursor:pointer;transition:transform .15s,border-color .15s}.nhl-game:hover{transform:translateY(-2px);border-color:var(--cyan)!important}.hidden{display:none!important}
+@media(max-width:950px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:14px}.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:5px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;margin:0}.subbrand{margin:3px 0 12px}.main{padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.actions{width:100%;flex-wrap:wrap}.kval{font-size:23px}.metricgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">MADCAT <b>HOCKEY</b></div><div class="subbrand">ANALYTICS LAB · NHL</div>
+ <div class="navlabel">ESPACE ANALYTIQUE</div>
+ <nav class="nav">
+  <button class="active" data-page="overview">◈ Vue générale</button>
+  <button data-page="players">♙ Joueurs</button>
+  <button data-page="teams">▦ Équipes</button>
+  <button data-page="goalies">◉ Gardiens</button>
+  <button data-page="situations">⌁ Situations de jeu</button>
+  <button data-page="lab">⌘ Laboratoire</button>
+ </nav>
+ <div class="navlabel">OUTILS</div>
+ <nav class="nav">
+  <button data-page="live">◉ NHL en direct</button>
+  <button data-page="metrics">▤ Catalogue 250+</button>
+  <button data-page="glossary">▤ Lexique avancé</button>
+  <button data-page="method">ⓘ Méthodologie</button>
+ </nav>
+ <div class="sidefoot">MADCAT CREATIVE STUDIO<br>Prototype interactif · v0.6</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">NATIONAL HOCKEY LEAGUE / DATA INTELLIGENCE</div><div class="h1" id="pageTitle">Vue générale</div><div class="muted" id="pageDesc">Lecture multi-dimensionnelle de la performance NHL.</div></div><div class="actions"><span class="pill">● MODE DÉMO</span><select class="select" id="season"><option>2025–26 · Démo</option><option>2024–25 · Démo</option><option>2023–24 · Démo</option></select></div></header>
+<section class="section active" id="overview">
+ <div class="grid kpis">
+  <div class="card"><div class="klabel">JOUEURS INDEXÉS</div><div class="kval">1 284</div><div class="delta">Base de démonstration</div></div>
+  <div class="card"><div class="klabel">MATCHS ANALYSÉS</div><div class="kval">1 312</div><div class="delta">Saison de référence simulée</div></div>
+  <div class="card"><div class="klabel">ÉVÉNEMENTS DE JEU</div><div class="kval">184.6K</div><div class="delta">Tirs · mises au jeu · pénalités</div></div>
+  <div class="card"><div class="klabel">INDICATEURS DISPONIBLES</div><div class="kval">200+</div><div class="delta">Catalogue analytique prévu</div></div>
+ </div>
+ <div class="grid layout">
+  <div class="card"><div class="cardhead"><div><div class="cardtitle">Production offensive · tendance</div><div class="muted" style="font-size:10px">Points par match · échantillon fictif</div></div><span class="tag">PAR MATCH</span></div><canvas class="chart" id="trend"></canvas><div class="legend"><span><i class="dot" style="background:#38d9ff"></i>Buts</span><span><i class="dot" style="background:#a56bff"></i>Passes</span><span><i class="dot" style="background:#49e2ad"></i>Tirs cadrés</span></div></div>
+  <div class="card"><div class="cardhead"><div class="cardtitle">Répartition des situations</div><span class="tag">DÉMO</span></div><canvas class="chart" id="situChart"></canvas><div class="note">Les proportions illustrent le rendu attendu. Elles ne représentent pas les données officielles d'une saison.</div></div>
+ </div>
+ <div class="card"><div class="cardhead"><div class="cardtitle">Tableau des performances · joueurs vedettes</div><span class="tag">CLASSEMENT DÉMO</span></div><div class="tablewrap"><table><thead><tr><th>JOUEUR</th><th>ÉQUIPE</th><th>MJ</th><th>B</th><th>P</th><th>PTS</th><th>PTS/60</th><th>xG</th><th>CF%</th><th>GAR</th></tr></thead><tbody id="topPlayers"></tbody></table></div></div>
+</section>
+<section class="section" id="players">
+ <div class="tabs"><button class="tab active" data-sub="scoring">Production</button><button class="tab" data-sub="possession">Possession</button><button class="tab" data-sub="defense">Défensive</button><button class="tab" data-sub="discipline">Discipline</button></div>
+ <div class="card"><div class="cardhead"><div><div class="cardtitle">Explorateur de joueurs</div><div class="muted" style="font-size:10px">Recherche, tri et comparaison des indicateurs</div></div><div class="filters"><input class="search" id="playerSearch" placeholder="Rechercher un joueur…"><select class="select" id="teamFilter"><option value="">Toutes les équipes</option><option>MTL</option><option>TOR</option><option>EDM</option><option>COL</option><option>FLA</option></select></div></div>
+ <div class="tablewrap"><table><thead id="playerHead"></thead><tbody id="playerRows"></tbody></table></div><div class="note">Les valeurs affichées sont fictives. Les métriques avancées réelles nécessitent une source de données compatible et une définition méthodologique stable.</div></div>
+</section>
+<section class="section" id="teams"><div class="grid kpis"><div class="card"><div class="klabel">ÉQUIPES NHL</div><div class="kval">32</div><div class="delta">Structure de ligue</div></div><div class="card"><div class="klabel">ÉTAT DE COMPARAISON</div><div class="kval">Prêt</div><div class="delta">Données de démonstration</div></div><div class="card"><div class="klabel">INDICE DE POSSESSION</div><div class="kval">52.8%</div><div class="delta">Exemple fictif</div></div><div class="card"><div class="klabel">SPÉCIALES</div><div class="kval">21.4%</div><div class="delta">Exemple fictif</div></div></div><div class="card"><div class="cardtitle">Profil d'équipe · aperçu comparatif</div><div class="tablewrap"><table><thead><tr><th>ÉQUIPE</th><th>PTS%</th><th>GF/GP</th><th>GA/GP</th><th>PP%</th><th>PK%</th><th>CF%</th><th>xGF%</th><th>PDO</th></tr></thead><tbody><tr><td>MTL · Montréal</td><td>61.2</td><td>3.28</td><td>2.91</td><td>23.1</td><td>79.4</td><td>51.8</td><td>52.4</td><td>100.8</td></tr><tr><td>TOR · Toronto</td><td>63.4</td><td>3.41</td><td>3.02</td><td>25.7</td><td>77.8</td><td>52.1</td><td>51.9</td><td>101.2</td></tr><tr><td>EDM · Edmonton</td><td>65.8</td><td>3.62</td><td>3.10</td><td>29.4</td><td>78.1</td><td>53.7</td><td>54.2</td><td>102.1</td></tr><tr><td>COL · Colorado</td><td>64.1</td><td>3.55</td><td>2.88</td><td>24.8</td><td>81.0</td><td>54.4</td><td>55.1</td><td>100.4</td></tr><tr><td>FLA · Floride</td><td>67.2</td><td>3.48</td><td>2.76</td><td>22.9</td><td>82.3</td><td>53.1</td><td>53.8</td><td>100.9</td></tr></tbody></table></div><div class="note">Les statistiques d'équipe ci-dessus sont des exemples d'interface, non des résultats NHL vérifiés.</div></div></section>
+<section class="section" id="goalies"><div class="grid metricgrid"><div class="metric">SV% · Pourcentage d'arrêts<b>.912</b></div><div class="metric">GSAx · Buts sauvés au-dessus des attentes<b>+8.4</b></div><div class="metric">HD SV% · Arrêts haute dangerosité<b>.824</b></div><div class="metric">Rebonds / match<b>4.7</b></div><div class="metric">Contrôle des rebonds<b>76.2%</b></div><div class="metric">Moyenne buts alloués<b>2.48</b></div></div><div class="grid layout" style="margin-top:15px"><div class="card"><div class="cardtitle">Carte de tirs · gardien</div><div class="rink"><svg viewBox="0 0 600 300"><rect x="4" y="4" width="592" height="292" rx="16" fill="#0e2840" stroke="#6c9ec5" stroke-width="2"/><line x1="300" y1="4" x2="300" y2="296" stroke="#7297b8" stroke-dasharray="5 5"/><circle cx="300" cy="150" r="68" fill="none" stroke="#7297b8"/><path d="M4 75 Q90 150 4 225 M596 75 Q510 150 596 225" fill="none" stroke="#7297b8"/><rect x="260" y="8" width="80" height="8" fill="#ff687d"/><g fill="#ff617e" opacity=".8"><circle cx="280" cy="55" r="8"/><circle cx="330" cy="75" r="6"/><circle cx="250" cy="110" r="5"/><circle cx="350" cy="125" r="7"/><circle cx="300" cy="180" r="6"/></g><g fill="#38d9ff"><circle cx="215" cy="70" r="5"/><circle cx="390" cy="90" r="5"/><circle cx="190" cy="160" r="4"/><circle cx="410" cy="190" r="5"/></g></svg></div><div class="legend"><span>● Haute dangerosité</span><span>● Autres tirs</span></div></div><div class="card"><div class="cardtitle">Indicateurs à suivre</div><p class="muted">GSAx par tranche de 10 matchs, performance par angle, distance, type de tir, rebonds, écran visuel, situation de jeu et séquence précédant le tir.</p><div class="note">Une véritable carte de tirs exige les coordonnées événementielles de chaque tir.</div></div></div></section>
+<section class="section" id="situations"><div class="grid metricgrid"><div class="metric">5 contre 5 · CF%<b>52.8%</b></div><div class="metric">Avantage numérique · PP%<b>23.6%</b></div><div class="metric">Désavantage · PK%<b>80.7%</b></div><div class="metric">Mises au jeu gagnées<b>51.4%</b></div><div class="metric">Après récupération · xG/60<b>0.84</b></div><div class="metric">Dernières 5 min · différentiel<b>+0.18</b></div></div><div class="card" style="margin-top:15px"><div class="cardtitle">Segments d'analyse contextuelle</div><div class="tablewrap"><table><thead><tr><th>CONTEXTE</th><th>VOLUME</th><th>xGF/60</th><th>CF%</th><th>CONVERSION</th><th>ÉCHANTILLON</th></tr></thead><tbody><tr><td>5 contre 5</td><td>Standard</td><td>2.48</td><td>52.8</td><td>9.7%</td><td>Élevé</td></tr><tr><td>Avantage numérique</td><td>Spécial</td><td>8.12</td><td>—</td><td>23.6%</td><td>Moyen</td></tr><tr><td>Après mise au jeu offensive gagnée</td><td>Contextuel</td><td>1.21</td><td>56.1</td><td>12.4%</td><td>Moyen</td></tr><tr><td>Dernières 5 min · équipe menée</td><td>Contextuel</td><td>3.06</td><td>58.7</td><td>10.1%</td><td>Faible</td></tr></tbody></table></div></div></section>
+<section class="section" id="lab"><div class="card"><div class="cardhead"><div><div class="cardtitle">Laboratoire de comparaison</div><div class="muted" style="font-size:10px">Comparer deux profils sur les indicateurs sélectionnés</div></div><span class="tag">SIMULATEUR</span></div><div class="filters"><select class="select" id="pA"><option>Cole Caufield</option><option>Connor McDavid</option><option>Auston Matthews</option><option>Nathan MacKinnon</option></select><select class="select" id="pB"><option>Connor McDavid</option><option>Cole Caufield</option><option>Auston Matthews</option><option>Nathan MacKinnon</option></select></div><div id="compare" style="margin-top:20px"></div><div class="note">Le comparateur utilise des profils illustratifs. Il ne doit pas servir à tirer des conclusions sportives avant branchement des données réelles.</div></div></section>
+
+
+<section class="section" id="live">
+ <div class="grid kpis">
+  <div class="card"><div class="klabel">SOURCE</div><div class="kval" style="font-size:19px">NHL Web API</div><div class="delta">Flux public · sans clé API</div></div>
+  <div class="card"><div class="klabel">ÉTAT DE CONNEXION</div><div class="kval" id="apiStatus" style="font-size:19px">Non connecté</div><div class="muted" id="apiUpdated" style="font-size:10px">Aucune actualisation</div></div>
+  <div class="card"><div class="klabel">MATCHS AU TABLEAU</div><div class="kval" id="gameCount">—</div><div class="muted" style="font-size:10px">Calendrier du jour NHL</div></div>
+  <div class="card"><div class="klabel">MATCHS EN COURS</div><div class="kval" id="liveCount">—</div><div class="muted" style="font-size:10px">Actualisation automatique</div></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><div><div class="cardtitle">Centre de données NHL en direct</div><div class="muted" style="font-size:10px">Récupération directe du flux public NHL · actualisation toutes les 25 secondes</div></div><div class="actions"><button class="tab active" id="refreshLive">↻ Actualiser</button><span class="tag" id="pollLabel">AUTO · 25 S</span><span class="tag" id="connectionMode">SERVEUR → DIRECT</span></div></div>
+  <div id="apiNotice" class="note">Connexion via notre fonction serveur Netlify, puis tentative directe en secours. Le serveur relaie uniquement les demandes vers api-web.nhle.com.</div>
+  <div id="gamesList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px"><div class="metric">Chargement des matchs NHL…</div></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <div class="cardhead"><div><div class="cardtitle">Détails du match sélectionné</div><div class="muted" id="selectedGameLabel" style="font-size:10px">Sélectionne un match pour charger sa feuille de match et ses événements.</div></div><span class="tag" id="selectedGameState">AUCUN MATCH</span></div>
+  <div id="gameDetails" class="muted">Les données de boxscore et de play-by-play apparaîtront ici.</div>
+ </div>
+ <div class="note">Important : ce connecteur expérimental utilise les endpoints publics non documentés de NHL.com. Ils peuvent changer et ne constituent pas une licence de redistribution commerciale. Les statistiques affichées par ce module proviennent du flux NHL; les métriques calculées par MADCAT seront identifiées séparément.</div>
+</section>
+
+<section class="section" id="metrics">
+ <div class="grid kpis">
+  <div class="card"><div class="klabel">INDICATEURS AU CATALOGUE</div><div class="kval" id="metricCount">250+</div><div class="delta">Bibliothèque analytique</div></div>
+  <div class="card"><div class="klabel">FAMILLES STATISTIQUES</div><div class="kval">12</div><div class="delta">Du scoring au contexte</div></div>
+  <div class="card"><div class="klabel">DÉFINITIONS DOCUMENTÉES</div><div class="kval">À valider</div><div class="delta">Dictionnaire méthodologique</div></div>
+  <div class="card"><div class="klabel">STATUT DES DONNÉES</div><div class="kval">Démo</div><div class="delta">Pas encore de flux NHL réel</div></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><div><div class="cardtitle">Bibliothèque des métriques avancées</div><div class="muted" style="font-size:10px">Rechercher un indicateur, explorer une famille et préparer le dictionnaire de données.</div></div><span class="tag">DATA DICTIONARY</span></div>
+  <div class="filters"><input class="search" id="metricSearch" placeholder="Nom, abréviation ou description…"><select class="select" id="metricCategory"><option value="">Toutes les familles</option></select><select class="select" id="metricLevel"><option value="">Tous les niveaux</option><option>Standard</option><option>Avancé</option><option>Expérimental</option></select></div>
+  <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>INDICATEUR</th><th>FAMILLE</th><th>DÉFINITION / UTILITÉ</th><th>NIVEAU</th><th>UNITÉ</th></tr></thead><tbody id="metricRows"></tbody></table></div>
+  <div class="note">Le catalogue structure le périmètre fonctionnel. Chaque indicateur devra être validé avec une source, une formule exacte, les situations de jeu incluses et les limites d'interprétation avant publication.</div>
+ </div>
+</section>
+
+<section class="section" id="glossary"><div class="card"><div class="cardtitle">Lexique des métriques avancées</div><div class="tablewrap"><table><thead><tr><th>INDICATEUR</th><th>DÉFINITION</th><th>LECTURE</th></tr></thead><tbody>
+<tr><td><b>CF%</b></td><td>Part des tentatives de tirs de l'équipe pendant que le joueur est sur la glace.</td><td>Possession proxy</td></tr><tr><td><b>FF%</b></td><td>Part des tentatives non bloquées.</td><td>Volume offensif relatif</td></tr><tr><td><b>xG</b></td><td>Probabilité cumulée qu'un tir devienne un but selon ses caractéristiques.</td><td>Qualité des occasions</td></tr><tr><td><b>GSAx</b></td><td>Buts attendus contre moins buts réellement accordés, selon le modèle.</td><td>Contribution du gardien</td></tr><tr><td><b>PDO</b></td><td>Pourcentage de tirs de l'équipe plus pourcentage d'arrêts, généralement à 5 contre 5.</td><td>Indicateur de variance / finition</td></tr><tr><td><b>GAR</b></td><td>Goals Above Replacement, estimation de la valeur par rapport à un joueur de remplacement.</td><td>Valeur globale estimée</td></tr><tr><td><b>RAPM</b></td><td>Modèle de plus-moins ajusté par régression pour isoler les effets des joueurs.</td><td>Impact contextualisé</td></tr><tr><td><b>On-Ice xGF%</b></td><td>Part des buts attendus pour l'équipe pendant que le joueur est sur la glace.</td><td>Qualité relative des occasions</td></tr><tr><td><b>Rush chances</b></td><td>Occasions créées en transition rapide.</td><td>Menace en transition</td></tr><tr><td><b>HDCA</b></td><td>Occasions de haute dangerosité concédées.</td><td>Risque défensif</td></tr></tbody></table></div></div></section>
+<section class="section" id="method"><div class="card"><div class="cardtitle">Méthodologie & intégrité des données</div><p>Cette version est un prototype d'interface avec données fictives. Les valeurs ne sont pas des statistiques officielles NHL.</p><ul class="muted"><li>Chaque métrique devra avoir une définition, une unité, une période et une source.</li><li>Les données manquantes ne seront jamais remplacées par zéro.</li><li>Les statistiques par 60 minutes devront préciser le temps de glace utilisé.</li><li>Les comparaisons devront tenir compte du contexte : force égale, avantage numérique, adversaire, domicile/extérieur et taille d'échantillon.</li><li>Les indices composites devront exposer leur formule et leur pondération.</li></ul><div class="note">Étape suivante recommandée : choisir une source de données NHL fiable, établir le dictionnaire des 200+ statistiques, puis connecter les données match par match.</div></div></section>
+<div class="footer">MADCAT HOCKEY ANALYTICS · Prototype v0.6 · Démo + connecteur NHL expérimental</div>
+</main></div>
+<script>
+const players=[
+{name:"Cole Caufield",team:"MTL",pos:"AD",gp:72,g:34,a:27,pts:61,pts60:2.62,xg:29.8,cf:52.4,gar:8.1,ff:53.1,hd:18.4,tk:31,gv:44,pim:22},
+{name:"Nick Suzuki",team:"MTL",pos:"C",gp:82,g:27,a:55,pts:82,pts60:2.51,xg:25.1,cf:53.2,gar:14.2,ff:54.0,hd:21.2,tk:48,gv:39,pim:28},
+{name:"Connor McDavid",team:"EDM",pos:"C",gp:76,g:31,a:89,pts:120,pts60:4.12,xg:32.4,cf:57.1,gar:25.8,ff:58.2,hd:25.7,tk:61,gv:52,pim:36},
+{name:"Leon Draisaitl",team:"EDM",pos:"C",gp:80,g:48,a:55,pts:103,pts60:3.48,xg:43.6,cf:54.8,gar:21.4,ff:55.7,hd:27.1,tk:39,gv:47,pim:42},
+{name:"Auston Matthews",team:"TOR",pos:"C",gp:74,g:42,a:31,pts:73,pts60:3.11,xg:39.2,cf:54.1,gar:17.9,ff:55.0,hd:29.4,tk:26,gv:41,pim:18},
+{name:"Nathan MacKinnon",team:"COL",pos:"C",gp:82,g:39,a:68,pts:107,pts60:3.74,xg:37.8,cf:56.4,gar:23.1,ff:57.1,hd:26.5,tk:53,gv:46,pim:34},
+{name:"Matthew Tkachuk",team:"FLA",pos:"AG",gp:78,g:26,a:62,pts:88,pts60:3.02,xg:24.7,cf:55.1,gar:16.3,ff:56.0,hd:20.8,tk:74,gv:57,pim:81},
+{name:"Aleksander Barkov",team:"FLA",pos:"C",gp:67,g:23,a:48,pts:71,pts60:2.77,xg:22.9,cf:56.8,gar:18.8,ff:57.4,hd:19.2,tk:68,gv:32,pim:24}
+];
+const columns={scoring:[["JOUEUR","name"],["ÉQUIPE","team"],["MJ","gp"],["B","g"],["P","a"],["PTS","pts"],["PTS/60","pts60"],["xG","xg"],["GAR","gar"]],possession:[["JOUEUR","name"],["ÉQUIPE","team"],["CF%","cf"],["FF%","ff"],["xG","xg"],["GAR","gar"]],defense:[["JOUEUR","name"],["ÉQUIPE","team"],["MISES EN ÉCHEC","tk"],["REVIREMENTS","gv"],["GAR","gar"],["CF%","cf"]],discipline:[["JOUEUR","name"],["ÉQUIPE","team"],["PÉNALITÉS","pim"],["MISES EN ÉCHEC","tk"],["REVIREMENTS","gv"]]};
+function playerCell(p){return `<div class="player"><div class="avatar">${p.name.split(" ").map(x=>x[0]).join("").slice(0,2)}</div><div><strong>${p.name}</strong><small>${p.pos}</small></div></div>`}
+function renderTable(){let mode=document.querySelector(".tab.active")?.dataset.sub||"scoring",cols=columns[mode];document.getElementById("playerHead").innerHTML="<tr>"+cols.map(c=>`<th>${c[0]}</th>`).join("")+"</tr>";let q=(document.getElementById("playerSearch")?.value||"").toLowerCase(),t=document.getElementById("teamFilter")?.value||"";let rows=players.filter(p=>(p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q))&&(!t||p.team===t));document.getElementById("playerRows").innerHTML=rows.map(p=>"<tr>"+cols.map(c=>`<td>${c[1]==="name"?playerCell(p):p[c[1]]}</td>`).join("")+"</tr>").join("")}
+document.getElementById("topPlayers").innerHTML=players.slice(0,6).sort((a,b)=>b.pts-a.pts).map(p=>`<tr><td>${playerCell(p)}</td><td>${p.team}</td><td>${p.gp}</td><td>${p.g}</td><td>${p.a}</td><td><b>${p.pts}</b></td><td>${p.pts60}</td><td>${p.xg}</td><td>${p.cf}</td><td class="positive">+${p.gar}</td></tr>`).join("");
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(b.dataset.page).classList.add("active");let names={overview:["Vue générale","Lecture multi-dimensionnelle de la performance NHL."],players:["Analyse des joueurs","Profil individuel et statistiques avancées."],teams:["Analyse des équipes","Comparaison collective et performance par situation."],goalies:["Laboratoire des gardiens","Analyse des arrêts, occasions et buts évités."],situations:["Situations de jeu","Performance selon le contexte tactique."],lab:["Laboratoire comparatif","Comparer les profils et construire des indices."],live:["NHL en direct","Scores, événements, carte des tirs et premiers calculs de possession."],metrics:["Catalogue 250+","Bibliothèque structurée des indicateurs de performance NHL."],glossary:["Lexique avancé","Définitions des métriques et concepts analytiques."],method:["Méthodologie","Transparence, provenance et qualité des données."]};document.getElementById("pageTitle").textContent=names[b.dataset.page][0];document.getElementById("pageDesc").textContent=names[b.dataset.page][1]}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTable()}));
+document.getElementById("playerSearch").addEventListener("input",renderTable);document.getElementById("teamFilter").addEventListener("change",renderTable);renderTable();
+
+const metricGroups = [
+["Production offensive","Buts, passes, tirs et rendement de finition","Buts","Passes primaires","Passes secondaires","Points","Buts à forces égales","Buts en avantage numérique","Buts en désavantage numérique","Buts gagnants","Buts égalisateurs","Buts en prolongation","Buts dans un filet désert","Buts par 60 minutes","Points par 60 minutes","Buts par match","Points par match","Passes par 60 minutes","Part des buts de l'équipe","Part des points de l'équipe","Buts non assistés","Buts sur échappée","Buts en contre-attaque","Buts après mise au jeu","Buts en temps supplémentaire"],
+["Tirs et finition","Volume, précision, dangerosité et conversion des tirs","Tirs tentés","Tirs cadrés","Tirs manqués","Tirs bloqués","Pourcentage de tirs","Tirs par 60 minutes","Tirs cadrés par 60 minutes","Buts par tir cadré","Buts par tentative","Tirs du poignet","Tirs frappés","Tirs du revers","Déviations","Reprises / rebonds","Tirs en angle fermé","Tirs en angle ouvert","Tirs du centre de l'enclave","Tirs de la périphérie","Tirs après passe transversale","Tirs après récupération","Tirs en transition","Tirs en première intention","Tirs après écran"],
+["Buts attendus et qualité","Modèles de probabilité de but et qualité des occasions","Expected Goals (xG)","xG par 60 minutes","xG non pénalité","xG en avantage numérique","xG en désavantage numérique","xG par tir","xG par tentative","Buts moins xG","Taux de surperformance xG","Occasions de haute dangerosité","Occasions de moyenne dangerosité","Occasions de faible dangerosité","Tirs de haute dangerosité","Buts de haute dangerosité","Part des xG de l'équipe","xG pour à 5 contre 5","xG contre à 5 contre 5","Différentiel xG","xGF%","xGA/60","xGF/60","xG après entrée de zone","xG après mise au jeu"],
+["Possession et contrôle","Tentatives de tirs, contrôle territorial et séquences","Corsi For","Corsi Against","Corsi différentiel","Corsi % (CF%)","Corsi % ajusté","Fenwick For","Fenwick Against","Fenwick différentiel","Fenwick % (FF%)","Fenwick % ajusté","Tentatives par 60","Tentatives contre par 60","Temps en zone offensive","Temps en zone défensive","Temps en zone neutre","Entrées de zone contrôlées","Entrées de zone non contrôlées","Sorties de zone contrôlées","Sorties de zone échouées","Récupérations en zone offensive","Récupérations en zone neutre","Récupérations en zone défensive","Séquences de possession prolongées"],
+["Création et passes","Construction offensive, distribution et création de chances","Passes tentées","Passes complétées","Pourcentage de passes complétées","Passes vers l'enclave","Passes transversales","Passes dangereuses","Passes menant à un tir","Passes menant à un but","Passes pré-assist","Passes en zone offensive","Passes en entrée de zone","Passes en sortie de zone","Passes sous pression","Passes longues","Passes courtes","Passes en diagonale","Passes en retrait","Passes dans l'espace libre","Occasions créées","Occasions créées par 60","Assists primaires par 60","Assists secondaires par 60","Partage de création d'occasions"],
+["Défensive et récupération","Interceptions, blocages, protection et erreurs défensives","Mises en échec","Tirs bloqués par le joueur","Interceptions","Récupérations de rondelle","Récupérations en zone défensive","Dégagements","Dégagements refusés","Revirements commis","Revirements provoqués","Pertes de possession","Pertes sous pression","Batailles gagnées","Batailles perdues","Pourcentage de batailles gagnées","Couvertures défensives","Marquages réussis","Contre-attaques concédées","Occasions dangereuses concédées","xGA sur glace","Buts contre sur glace","Différentiel de buts sur glace","Présences sans tir concédé","Sorties défensives réussies"],
+["Patinage et charge de travail","Mobilité, vitesse et volume physique lorsque les données existent","Temps de glace total","Temps de glace moyen","Temps de glace à 5 contre 5","Temps de glace en avantage numérique","Temps de glace en désavantage numérique","Présences par match","Durée moyenne des présences","Présence la plus longue","Changements par match","Distance parcourue","Vitesse maximale","Vitesse moyenne","Accélérations","Décélérations","Efforts haute intensité","Temps entre deux présences","Temps de récupération","Présences de plus de 45 secondes","Présences de moins de 30 secondes","Temps de glace en fin de match","Temps de glace en prolongation","Charge de travail par période","Variation de charge entre périodes","Présences après mise en échec"],
+["Mises au jeu","Performance au cercle et valeur des possessions initiales","Mises au jeu disputées","Mises au jeu gagnées","Mises au jeu perdues","Pourcentage de mises au jeu gagnées","Mises au jeu offensives gagnées","Mises au jeu défensives gagnées","Mises au jeu neutres gagnées","Mises au jeu en avantage numérique","Mises au jeu en désavantage numérique","Mises au jeu en fin de match","Mises au jeu après dégagement","Mises au jeu gagnées consécutives","Possession après mise au jeu gagnée","Tirs après mise au jeu gagnée","Buts après mise au jeu gagnée","Récupération après mise au jeu perdue","Taux de récupération de rondelle","Mises au jeu par période","Mises au jeu contre gaucher","Mises au jeu contre droitier","Efficacité côté fort","Efficacité côté faible","Différentiel de mises au jeu"],
+["Gardiennage","Arrêts, qualité des tirs affrontés et contrôle des rebonds","Tirs contre","Arrêts","Pourcentage d'arrêts (SV%)","Buts alloués","Moyenne de buts alloués","Buts attendus contre","GSAx","GSAx par 60 minutes","SV% haute dangerosité","SV% moyenne dangerosité","SV% faible dangerosité","Arrêts sur tirs du poignet","Arrêts sur tirs frappés","Arrêts sur déviation","Arrêts en échappée","Arrêts en avantage numérique","Arrêts en désavantage numérique","Rebonds accordés","Rebonds contrôlés","Taux de contrôle des rebonds","Buts sur rebond accordés","Tirs après rebond","Temps de possession avant tir","Arrêts par période"],
+["Discipline et intensité","Pénalités, infractions et événements physiques","Minutes de pénalité","Pénalités mineures","Pénalités majeures","Pénalités doubles mineures","Pénalités provoquées","Pénalités prises","Différentiel de pénalités","Pénalités pour rudesse","Pénalités pour obstruction","Pénalités pour bâton élevé","Pénalités pour faire trébucher","Pénalités pour retenir","Pénalités en fin de match","Mises en échec par 60","Batailles par 60","Infractions par 60","Temps passé en infériorité numérique","Avantages numériques obtenus","Pénalités par période","Pénalités après sifflet","Pénalités en zone offensive","Pénalités en zone défensive","Pénalités en zone neutre"],
+["Contexte et performance relative","Résultats ajustés au temps, au rôle et à l'environnement","Points par 60 à 5 contre 5","Buts par 60 à 5 contre 5","xG par 60 à 5 contre 5","CF% à 5 contre 5","FF% à 5 contre 5","PDO","On-ice shooting %","On-ice save %","Plus-moins","GAR","WAR","RAPM offensif","RAPM défensif","RAPM total","Production relative à l'équipe","Production relative à la ligue","Performance domicile","Performance extérieur","Performance contre top 10","Performance contre équipes faibles","Performance avec avance","Performance à égalité","Performance en déficit","Performance en matchs consécutifs"],
+["Analyse des trios et duos","Synergie, compatibilité et résultats partagés sur la glace","Minutes partagées par trio","CF% du trio","FF% du trio","xGF% du trio","Buts pour du trio","Buts contre du trio","Points combinés du trio","Tirs cadrés du trio","Occasions dangereuses du trio","Différentiel de chances du trio","Temps partagé entre deux joueurs","CF% du duo défensif","xGA/60 du duo défensif","Buts contre par 60 du duo","Sorties de zone réussies du duo","Entrées concédées du duo","Part des mises au jeu gagnées","Performance avec partenaire A","Performance sans partenaire A","Impact du changement de partenaire","Stabilité des combinaisons","Indice de complémentarité","Échantillon de minutes partagées"]
+];
+const metricUnits = ["compte","/60 min","%","ratio","minutes","km/h","km","score modèle"];
+const metrics = [];
+metricGroups.forEach((g,gi)=>g.slice(2).forEach((name,i)=>metrics.push({name,category:g[0],desc:g[1]+". Indicateur à calculer sur une période et une situation de jeu explicitement définies.",level:gi===6||gi===9||gi===10?"Expérimental":(i%3===0?"Standard":"Avancé"),unit:metricUnits[(i+gi)%metricUnits.length]})));
+const metricSearch=document.getElementById("metricSearch"), metricCategory=document.getElementById("metricCategory"), metricLevel=document.getElementById("metricLevel");
+if(metricCategory){[...new Set(metrics.map(m=>m.category))].forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;metricCategory.appendChild(o)});}
+function renderMetrics(){if(!document.getElementById("metricRows"))return;let q=metricSearch.value.toLowerCase(),cat=metricCategory.value,lvl=metricLevel.value;let filtered=metrics.filter(m=>(!q||(m.name+" "+m.category+" "+m.desc).toLowerCase().includes(q))&&(!cat||m.category===cat)&&(!lvl||m.level===lvl));document.getElementById("metricRows").innerHTML=filtered.map(m=>`<tr><td><b>${m.name}</b></td><td>${m.category}</td><td style="text-align:left;white-space:normal;min-width:260px">${m.desc}</td><td><span class="tag">${m.level}</span></td><td>${m.unit}</td></tr>`).join("")||'<tr><td colspan="5">Aucun indicateur ne correspond à la recherche.</td></tr>';document.getElementById("metricCount").textContent=metrics.length+"+";}
+if(metricSearch){metricSearch.addEventListener("input",renderMetrics);metricCategory.addEventListener("change",renderMetrics);metricLevel.addEventListener("change",renderMetrics);renderMetrics();}
+
+
+// MADCAT NHL public feed connector — browser-side prototype
+const NHL_BASE="/.netlify/functions/nhl?path=";
+let nhlGames=[], selectedNhlGame=null, nhlPoll=null;
+const $=id=>document.getElementById(id);
+function teamName(t){return t?.commonName?.default||t?.name?.default||t?.placeName?.default||t?.abbrev||"Équipe";}
+function teamCode(t){return t?.abbrev||"NHL";}
+function gameStatus(g){let s=g.gameState||g.gameScheduleState||"SCHEDULED";return ({LIVE:"EN DIRECT",CRIT:"EN DIRECT",FUT:"À VENIR",PRE:"À VENIR",FINAL:"TERMINÉ",OFF:"TERMINÉ"}[s]||s);}
+function scoreVal(t){return Number.isFinite(t?.score)?t.score:"—";}
+function safeTime(v){if(!v)return "";let d=new Date(v);return isNaN(d)?"":d.toLocaleTimeString("fr-CA",{hour:"2-digit",minute:"2-digit"});}
+let nhlConnectionMode="serveur";
+async function nhlGet(path){
+ const safePath=path.startsWith("/")?path:"/"+path;
+ const attempts=[
+  {url:NHL_BASE+encodeURIComponent(safePath),mode:"serveur Netlify"},
+  {url:"https://api-web.nhle.com/v1"+safePath,mode:"direct"}
+ ];
+ let lastError;
+ for(const attempt of attempts){
+  try{
+   const r=await fetch(attempt.url,{headers:{"Accept":"application/json"}});
+   if(!r.ok)throw new Error("HTTP "+r.status+" sur "+safePath);
+   const data=await r.json();
+   nhlConnectionMode=attempt.mode;
+   return data;
+  }catch(e){lastError=e;}
+ }
+ throw new Error((lastError?.message||"requête impossible")+" (serveur + direct)");
+}
+function showApiError(err){$("apiStatus").textContent="Hors ligne";$("apiStatus").style.color="#ff8c9b";$("apiNotice").textContent="Connexion NHL impossible via le serveur et en direct : "+err.message+". Les données de démonstration restent séparées des données réelles."; $("gamesList").innerHTML='<div class="metric">Flux NHL indisponible. Réessaie avec le bouton Actualiser.</div>';}
+async function loadNhlScore(){try{
+ $("apiStatus").textContent="Connexion…";$("apiStatus").style.color="#ffbf69";
+ let data=await nhlGet("/score/now");
+ nhlGames=data.games||[];
+ $("apiStatus").textContent=nhlConnectionMode==="serveur Netlify"?"Connecté · serveur":"Connecté NHL direct";$("apiStatus").style.color="#49e2ad";
+ $("apiUpdated").textContent="Dernière lecture : "+new Date().toLocaleTimeString("fr-CA");
+ $("gameCount").textContent=nhlGames.length;
+ let live=nhlGames.filter(g=>["LIVE","CRIT"].includes(g.gameState)).length;
+ $("liveCount").textContent=live;
+ $("apiNotice").textContent="Données reçues du flux NHL. "+(live?live+" match(s) en cours.":"Aucun match en cours au moment de la lecture.")+" Sélectionne un match pour obtenir son boxscore et son play-by-play.";
+ $("gamesList").innerHTML=nhlGames.length?nhlGames.map((g,i)=>{let h=g.homeTeam||{},a=g.awayTeam||{};let liveNow=["LIVE","CRIT"].includes(g.gameState);return `<button class="card nhl-game" data-game-index="${i}" style="text-align:left;color:var(--text);border-color:${liveNow?"#2c9c8d":"var(--line)"};background:linear-gradient(145deg,#14223e,#0d172c)"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag">${gameStatus(g)}</span><span class="muted" style="font-size:10px">${safeTime(g.startTimeUTC)}</span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px"><div style="flex:1"><b>${teamCode(a)}</b><div class="muted" style="font-size:10px">${teamName(a)}</div></div><b style="font-size:24px">${scoreVal(a)}</b><span class="muted">—</span><b style="font-size:24px">${scoreVal(h)}</b><div style="flex:1;text-align:right"><b>${teamCode(h)}</b><div class="muted" style="font-size:10px">${teamName(h)}</div></div></div><div class="muted" style="font-size:10px;margin-top:12px">${g.venue?.default||g.venue||"NHL"} · ${g.gameType===3?"Séries éliminatoires":"Saison régulière / préparation"}</div></button>`}).join(""):'<div class="metric">Aucun match NHL inscrit à cette date.</div>';
+ document.querySelectorAll(".nhl-game").forEach(b=>b.addEventListener("click",()=>selectNhlGame(nhlGames[Number(b.dataset.gameIndex)])));
+ }catch(e){showApiError(e)}}
+function eventKey(x){return String(x.typeDescKey||x.typeCode||x.type||"unknown").toLowerCase().replaceAll("_","-");}
+function eventTeamId(x){return x.details?.eventOwnerTeamId??x.details?.teamId??null;}
+function eventXY(x){let d=x.details||{};return {x:Number(d.xCoord??d.x??NaN),y:Number(d.yCoord??d.y??NaN)};}
+function analyzePlays(plays,g){
+ const homeId=g.homeTeam?.id,awayId=g.awayTeam?.id;
+ const stats={home:{corsi:0,fenwick:0,sog:0,goals:0,missed:0,blocked:0,hits:0,faceoffs:0,faceoffWins:0,giveaways:0,takeaways:0},away:{corsi:0,fenwick:0,sog:0,goals:0,missed:0,blocked:0,hits:0,faceoffs:0,faceoffWins:0,giveaways:0,takeaways:0}};
+ const periods={};
+ const shots=[];
+ plays.forEach(x=>{
+  let k=eventKey(x),tid=eventTeamId(x),side=tid===homeId?"home":tid===awayId?"away":null;
+  let period=x.periodDescriptor?.number??x.period??"—";
+  if(!periods[period])periods[period]={home:0,away:0};
+  if(!side)return;
+  let s=stats[side],isGoal=k==="goal"||k.includes("goal");
+  let isShot=isGoal||k.includes("shot-on-goal")||k.includes("missed-shot")||k.includes("blocked-shot");
+  if(isShot){s.corsi++;periods[period][side]++;if(!k.includes("blocked-shot"))s.fenwick++;if(isGoal){s.goals++;s.sog++;}else if(k.includes("shot-on-goal"))s.sog++;else if(k.includes("missed-shot"))s.missed++;else if(k.includes("blocked-shot"))s.blocked++;
+   if(!k.includes("blocked-shot"))shots.push({side,k,period,xy:eventXY(x),time:x.timeInPeriod||x.time||"",type:x.details?.shotType||""});
+  }
+  if(k.includes("hit"))s.hits++;
+  if(k.includes("faceoff")){s.faceoffs++;let winner=x.details?.winningPlayerId||x.details?.winningTeamId;if(winner!==undefined&&String(winner)===String(tid))s.faceoffWins++;}
+  if(k.includes("giveaway"))s.giveaways++;
+  if(k.includes("takeaway"))s.takeaways++;
+ });
+ return {stats,periods,shots};
+}
+async function selectNhlGame(g){
+ selectedNhlGame=g;let a=g.awayTeam||{},h=g.homeTeam||{};
+ $("selectedGameLabel").textContent=teamName(a)+" ("+teamCode(a)+") contre "+teamName(h)+" ("+teamCode(h)+")";
+ $("selectedGameState").textContent=gameStatus(g);
+ $("gameDetails").innerHTML='<div class="metric">Chargement du boxscore et des événements…</div>';
+ try{
+  let [box,pbp]=await Promise.all([nhlGet(`/gamecenter/${g.id}/boxscore`),nhlGet(`/gamecenter/${g.id}/play-by-play`)]);
+  const home=box.homeTeam?.playerByGameStats||box.homeTeam||{},away=box.awayTeam?.playerByGameStats||box.awayTeam||{};
+  const playerRows=[];
+  [["Visiteurs",away],["Locaux",home]].forEach(([label,t])=>{
+   ["forwards","defense","goalies"].forEach(group=>(t[group]||[]).forEach(p=>playerRows.push({team:label,p})));
+  });
+  let plays=pbp.plays||[],analysis=analyzePlays(plays,g),hs=analysis.stats.home,as=analysis.stats.away;
+  let total=hs.corsi+as.corsi,cf=total?100*hs.corsi/total:0,fen=hs.fenwick+as.fenwick,ff=fen?100*hs.fenwick/fen:0;
+  let ev={};plays.forEach(x=>{let k=eventKey(x);ev[k]=(ev[k]||0)+1});
+  let top=Object.entries(ev).sort((x,y)=>y[1]-x[1]).slice(0,10);
+  const periodRows=Object.entries(analysis.periods).sort((x,y)=>Number(x[0])-Number(y[0]));
+  const shotDots=analysis.shots.filter(x=>Number.isFinite(x.xy.x)&&Number.isFinite(x.xy.y)).slice(-180).map(x=>{
+   let px=300+(Math.max(-100,Math.min(100,x.xy.x))*2.55),py=150-(Math.max(-42.5,Math.min(42.5,x.xy.y))*2.8);
+   return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${x.k==="goal"?6:3.6}" fill="${x.side==="home"?"#38d9ff":"#a56bff"}" opacity="${x.k==="goal"?1:.72}" stroke="${x.k==="goal"?"#fff":"none"}" stroke-width="1"><title>${x.side==="home"?teamCode(h):teamCode(a)} · ${x.k} · P${x.period} ${x.time}</title></circle>`;
+  }).join("");
+  const teamStat=(label,s)=>`<tr><td>${label}</td><td>${s.corsi}</td><td>${s.fenwick}</td><td>${s.sog}</td><td>${s.missed}</td><td>${s.blocked}</td><td>${s.hits}</td><td>${s.giveaways}</td><td>${s.takeaways}</td></tr>`;
+  $("gameDetails").innerHTML=`
+   <div class="grid kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="metric">ÉVÉNEMENTS<b>${plays.length}</b></div><div class="metric">TENTATIVES CORSI<b>${total}</b></div><div class="metric">CF% DOMICILE<b>${cf.toFixed(1)}%</b></div><div class="metric">FF% DOMICILE<b>${ff.toFixed(1)}%</b></div>
+   </div>
+   <div class="grid layout" style="margin-top:14px">
+    <div class="card"><div class="cardhead"><div class="cardtitle">Carte des tirs · coordonnées événementielles</div><span class="tag">${analysis.shots.filter(x=>Number.isFinite(x.xy.x)).length} POSITIONS</span></div>
+     <div class="rink"><svg viewBox="0 0 600 300" role="img" aria-label="Carte des tirs"><rect x="4" y="4" width="592" height="292" rx="18" fill="#0d2940" stroke="#7398b7" stroke-width="2"/><line x1="300" y1="4" x2="300" y2="296" stroke="#789bb9" stroke-dasharray="5 5"/><circle cx="300" cy="150" r="68" fill="none" stroke="#789bb9"/><path d="M4 75 Q90 150 4 225 M596 75 Q510 150 596 225" fill="none" stroke="#789bb9"/><rect x="260" y="8" width="80" height="8" fill="#ff6d88"/>${shotDots}</svg></div>
+     <div class="legend"><span><i class="dot" style="background:#38d9ff"></i>${teamCode(h)} domicile</span><span><i class="dot" style="background:#a56bff"></i>${teamCode(a)} visiteurs</span><span>Contour blanc = but</span></div>
+    </div>
+    <div class="card"><div class="cardtitle">Répartition par période</div><div class="tablewrap"><table><thead><tr><th>PÉRIODE</th><th>${teamCode(a)}</th><th>${teamCode(h)}</th></tr></thead><tbody>${periodRows.map(([per,v])=>`<tr><td>${per}</td><td>${v.away}</td><td>${v.home}</td></tr>`).join("")}</tbody></table></div><div class="note">Corsi = tirs cadrés + tirs manqués + tirs bloqués, buts inclus dans les tirs cadrés. Ici, le calcul est dérivé des événements fournis par le flux et n'est pas ajusté au temps de jeu ou à la situation de force.</div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><div class="cardtitle">Tableau d'événements par équipe</div><div class="tablewrap"><table><thead><tr><th>ÉQUIPE</th><th>CORSI</th><th>FENWICK</th><th>TIRS CADRÉS</th><th>MANQUÉS</th><th>BLOQUÉS</th><th>MISES EN ÉCHEC</th><th>REVIREMENTS</th><th>INTERCEPTIONS</th></tr></thead><tbody>${teamStat(teamCode(a),as)}${teamStat(teamCode(h),hs)}</tbody></table></div></div>
+   <div class="card" style="margin-top:14px"><div class="cardtitle">Événements les plus fréquents</div><div class="filters" style="margin-top:10px">${top.map(([k,v])=>`<span class="tag">${k} · ${v}</span>`).join("")}</div></div>
+   <div class="card" style="margin-top:14px"><div class="cardtitle">Joueurs · feuille de match</div><div class="muted" style="font-size:10px;margin:5px 0 10px">Sélectionne un joueur pour ouvrir sa fiche statistique NHL.</div><div class="tablewrap"><table><thead><tr><th>ÉQUIPE</th><th>JOUEUR</th><th>B</th><th>P</th><th>TIRS</th><th>MISES EN ÉCHEC</th><th>TOI</th></tr></thead><tbody>${playerRows.slice(0,80).map(({team,p})=>`<tr><td>${team}</td><td style="text-align:left"><button class="tab dna-player" data-player-id="${p.playerId||p.id||''}" data-player-name="${String(p.name?.default||p.name||'Joueur').replace(/"/g,'&quot;')}">${p.name?.default||p.name||"—"}</button></td><td>${p.goals??"—"}</td><td>${p.assists??"—"}</td><td>${p.sog??"—"}</td><td>${p.hits??"—"}</td><td>${p.toi??"—"}</td></tr>`).join("")}</tbody></table></div><div id="playerDNA" class="metric" style="margin-top:12px">Choisis un joueur pour charger son profil depuis la NHL.</div></div>
+   <div class="note">Les indicateurs Corsi/Fenwick sont calculés à partir des événements bruts reconnus. Les situations de force et le temps sur glace ne sont pas encore appliqués. La carte de tirs ne montre que les événements avec coordonnées disponibles. Aucune donnée absente n'est inventée.</div>`;
+ document.querySelectorAll('.dna-player').forEach(btn=>btn.addEventListener('click',()=>loadPlayerDNA(btn.dataset.playerId,btn.dataset.playerName)));
+ }catch(e){$("gameDetails").innerHTML=`<div class="note">Impossible de charger le détail : ${e.message}</div>`;}
+}
+
+async function loadPlayerDNA(playerId,playerName){
+ const panel=$("playerDNA");
+ if(!panel)return;
+ if(!playerId){panel.innerHTML='<b>Profil indisponible</b><div class="muted">Le flux de ce match ne fournit pas l’identifiant du joueur.</div>';return;}
+ panel.innerHTML='<b>PLAYER DNA · '+playerName+'</b><div class="muted">Chargement du profil NHL…</div>';
+ try{
+  const d=await nhlGet(`/player/${playerId}/landing`);
+  const name=[d.firstName?.default,d.lastName?.default].filter(Boolean).join(' ')||playerName;
+  const season=d.featuredStats?.regularSeason?.subSeason||d.featuredStats?.regularSeason||{};
+  const career=(d.careerTotals?.regularSeason||{});
+  const stats=[['Équipe',d.currentTeamAbbrev||d.currentTeam?.abbrev||'—'],['Position',d.position||'—'],['Âge',d.age??'—'],['Matchs saison',season.gamesPlayed??'—'],['Buts saison',season.goals??'—'],['Passes saison',season.assists??'—'],['Points saison',season.points??'—'],['Tirs saison',season.shots??'—'],['Points carrière',career.points??'—']];
+  panel.innerHTML=`<div class="cardhead"><div><b>PLAYER DNA · ${name}</b><div class="muted" style="font-size:10px">Profil et statistiques de saison récupérés depuis NHL.com</div></div><span class="tag">SOURCE NHL</span></div><div class="grid metricgrid">${stats.map(([k,v])=>`<div class="metric">${k}<b>${v}</b></div>`).join('')}</div><div class="note">Les champs absents dans la réponse NHL restent indiqués « — ». Cette fiche présente les données du profil NHL, pas encore un historique analytique calculé par MADCAT.</div>`;
+ }catch(e){panel.innerHTML='<b>Profil non chargé</b><div class="muted">'+e.message+'</div><div class="note">La connexion au flux NHL peut être momentanément indisponible ou bloquée par le navigateur.</div>';}
+}
+
+if($("refreshLive")){$("refreshLive").addEventListener("click",()=>{nhlConnectionMode="direct";loadNhlScore()});loadNhlScore();nhlPoll=setInterval(()=>{if(document.visibilityState==="visible")loadNhlScore()},25000);}
+
+function compare(){let a=players.find(p=>p.name===document.getElementById("pA").value),b=players.find(p=>p.name===document.getElementById("pB").value),keys=[["Points","pts",120],["Points/60","pts60",4.5],["Buts attendus","xg",45],["CF%","cf",60],["GAR","gar",30],["Mises en échec","tk",100]];document.getElementById("compare").innerHTML=keys.map(([label,k,max])=>`<div style="margin:15px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${label}</b><span>${a[k]} <span class="muted">vs</span> ${b[k]}</span></div><div style="display:flex;gap:5px;margin-top:6px"><div style="height:8px;border-radius:5px;background:linear-gradient(90deg,#38d9ff,#547bff);width:${Math.max(2,a[k]/max*50)}%"></div><div style="height:8px;border-radius:5px;background:linear-gradient(90deg,#a56bff,#e26bff);width:${Math.max(2,b[k]/max*50)}%"></div></div></div>`).join("")+`<div class="legend"><span><i class="dot" style="background:#38d9ff"></i>${a.name}</span><span><i class="dot" style="background:#a56bff"></i>${b.name}</span></div>`}
+document.getElementById("pA").addEventListener("change",compare);document.getElementById("pB").addEventListener("change",compare);compare();
+function draw(id,sets){let c=document.getElementById(id),ctx=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.strokeStyle="#263452";ctx.lineWidth=1;for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}sets.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2.5;ctx.beginPath();s.data.forEach((v,i)=>{let x=i*w/(s.data.length-1),y=h-18-v*(h-35);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();s.data.forEach((v,i)=>{ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(i*w/(s.data.length-1),h-18-v*(h-35),3,0,Math.PI*2);ctx.fill()})})}
+function charts(){draw("trend",[{color:"#38d9ff",data:[.28,.34,.31,.45,.42,.52,.48,.61,.58,.67,.72,.69]},{color:"#a56bff",data:[.42,.38,.47,.44,.51,.49,.56,.53,.61,.58,.65,.7]},{color:"#49e2ad",data:[.55,.57,.52,.6,.58,.65,.62,.7,.67,.73,.71,.78]}]);draw("situChart",[{color:"#38d9ff",data:[.72,.69,.66,.62,.59,.55,.5,.46,.42,.39,.34,.3]},{color:"#a56bff",data:[.2,.23,.25,.29,.31,.34,.38,.4,.43,.46,.5,.54]}])}
+charts();window.addEventListener("resize",charts);
+</script>
+</body></html>
